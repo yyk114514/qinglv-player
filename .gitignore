@@ -1,0 +1,20 @@
+# Build outputs (APKs are published via GitHub Releases)
+dist/
+build/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# IDE / OS
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Signing material (never commit)
+*.jks
+*.keystore
+*.p12
+local.properties
