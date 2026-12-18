@@ -31,7 +31,7 @@
   - 自适应图标背景层（`res/mipmap/ic_launcher_bg.png`）为满幅粉红/红波纹；前景层（`res/mipmap/ic_launcher_fg.png`）为从原图分离出的浅粉光泽音符，按音符边界盒**精确居中**（432×432 画布中心 216,216），并位于自适应图标安全区内。
   - 原图保存于 `assets/_icon_source.png`（不打包进 APK），`tools/gen_assets.py icon` 可重新生成两套图层。
 - 包含 v1.0.13 全部修复（歌词页下滑流畅、小窗自然露出、左划删除阻尼/弹开、按钮弹性、下拉 VSync、标签栏对齐、双版本 APK）。
-- **开源整理**：新增 MIT `LICENSE`、GitHub 专用 `README.md`、`THIRD_PARTY_NOTICES.md`、`.gitignore`、GitHub Actions 构建工作流；将 Material Symbols SVG 源与图标原图纳入仓库，预置 Android API 36 框架类缓存实现离线构建；无签名密钥时自动使用内置调试密钥，便于 CI/本地验证。
+- **开源整理**：新增 MIT `LICENSE`、GitHub 专用 `README.md`、`THIRD_PARTY_NOTICES.md`、`.gitignore`、GitHub Actions 构建工作流模板（`tools/ci/build.yml`）；将 Material Symbols SVG 源与图标原图纳入仓库，预置 Android API 36 框架类缓存实现离线构建；无签名密钥时自动使用内置调试密钥，便于 CI/本地验证。
 
 ---
 

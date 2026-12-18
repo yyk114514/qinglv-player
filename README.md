@@ -15,7 +15,6 @@
   <img alt="Target" src="https://img.shields.io/badge/targetSdk-36-3ddc84.svg" />
   <img alt="Size" src="https://img.shields.io/badge/APK-~1.1%20MB-6a4cff.svg" />
   <img alt="No AndroidX" src="https://img.shields.io/badge/AndroidX%20%2F%20WebView%20%2F%20JNI-none-important.svg" />
-  <a href="https://github.com/yyk114514/qinglv-player/actions/workflows/build.yml"><img alt="Build" src="https://github.com/yyk114514/qinglv-player/actions/workflows/build.yml/badge.svg" /></a>
 </p>
 
 > **English**: QingLv Player is a lightweight Android music player (~1.1 MB) written in a small Java subset ("J-Lang") and compiled to DEX by a fully custom, pure-Python toolchain — no AndroidX, no WebView, no native libraries. It features Material 3 Expressive light/dark themes, local library with embedded album art, synced LRC lyrics and online metadata scraping, swipe-to-delete, spring gestures, media session/lock-screen controls and more.
@@ -140,10 +139,11 @@ python3 tools/gen_audio.py                              # 重新合成内置 AAC
 
 > `gen_assets.py` 中封面/音频合成使用 macOS 系统字体，属于可选素材流程；仓库已包含生成好的全部素材，正常构建无需运行。
 
-### GitHub Actions
-仓库内置 [`.github/workflows/build.yml`](.github/workflows/build.yml)：每次推送 / PR 自动构建两个变体并上传 APK 工件。
-- 如需在 CI 中产出与官方发布一致的签名，请在仓库 Secrets 中添加 `QINGLV_KEY_JSON`（内容为 `build/qinglv-release-key.json` 的完整 JSON）；
-- 未配置时 CI 会自动生成临时签名密钥，仅用于测试。
+### GitHub Actions（可选）
+仓库提供构建工作流模板 [`tools/ci/build.yml`](tools/ci/build.yml)：每次推送 / PR 自动构建两个变体、校验 DEX 并上传 APK 工件。
+- 启用方式：在 GitHub 网页端进入 **Actions → New workflow**，或将该文件复制到 `.github/workflows/build.yml` 后提交（需要具备 `workflow` 权限的 PAT / SSH / 网页登录；部分 OAuth 连接器无此权限）。
+- 如需在 CI 中产出与官方发布一致的签名，请在仓库 **Settings → Secrets and variables → Actions** 添加 `QINGLV_KEY_JSON`（内容为 `build/qinglv-release-key.json` 的完整 JSON）；
+- 未配置时 CI 会使用内置调试密钥签名，仅用于测试。
 
 ---
 
@@ -162,6 +162,7 @@ QingLvPlayer/
 │  ├─ Theme.j / Ui.j / Variant.j / Track.j / TrackAdapter.j  # 主题、组件与数据模型
 │  └─ BootActivity.j / CrashLog.j / CrashSaver.j             # 启动与崩溃诊断
 ├─ tools/               # 纯 Python 构建工具链
+│  └─ ci/build.yml      # GitHub Actions 工作流模板（复制到 .github/workflows/ 启用）
 │  ├─ jlang.py / jlc.py           # J-Lang 词法/语法/类型检查与 Dalvik 字节码生成
 │  ├─ dexlib.py                   # DEX 文件写入（含 try/catch 规范化）
 │  ├─ apkbuild.py / build_apk.py  # ARSC、AXML 清单、自适应图标、打包与签名
