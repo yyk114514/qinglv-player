@@ -32,6 +32,7 @@
   - 原图保存于 `assets/_icon_source.png`（不打包进 APK），`tools/gen_assets.py icon` 可重新生成两套图层。
 - 包含 v1.0.13 全部修复（歌词页下滑流畅、小窗自然露出、左划删除阻尼/弹开、按钮弹性、下拉 VSync、标签栏对齐、双版本 APK）。
 - **开源整理**：新增 MIT `LICENSE`、GitHub 专用 `README.md`、`THIRD_PARTY_NOTICES.md`、`.gitignore`、GitHub Actions 构建工作流模板（`tools/ci/build.yml`）；将 Material Symbols SVG 源与图标原图纳入仓库，预置 Android API 36 框架类缓存实现离线构建；无签名密钥时自动使用内置调试密钥，便于 CI/本地验证。
+- **贡献者署名**：`LICENSE` 版权人更新为 yyk114514 与 爱吃白饭的大肥鱼；README 新增「贡献者」名单。
 
 ---
 
